@@ -1,4 +1,4 @@
-As Vinimay is a Cozy app, we'll base use [Cozy's DataSystem](https://dev.cozy.io/#architecture-and-components) to store our data.
+As Vinimay is a Cozy app, we'll use [Cozy's DataSystem](https://dev.cozy.io/#architecture-and-components) to store our data.
 
 This page will be updated as the development of the application continues, with the different document types used and their corresponding models.
 
