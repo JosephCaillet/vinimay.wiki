@@ -2,30 +2,15 @@ As Vinimay is a Cozy app, we'll base use [Cozy's DataSystem](https://dev.cozy.io
 
 This page will be updated as the development of the application continues, with the different document types used and their corresponding models.
 
-# Connections document types
+### Connections document type
 
-The application is structured as a master-slave architecture. Each instance can have multiple masters (instances to get data from) and slaves (instances which will request data). We need two doctypes: One containing the masters, and one containing the slaves.
+In order to be able to know where to gather data, and who can gather data from us, we need to store each connection made after each successful occurrence of the [docking protocol](https://github.com/JosephCaillet/cozy-vinimay/wiki/Docking-protocol).
 
-We detail here the specificities of each doctype. Additional fields, such as an ID, are automatically included by Cozy's DataSystem.
-
-## Masters
-
-DocType: `vinimayMasters`
+DocType: `vinimayConnections`
 ```javascript
 {
-    domain: String,       // FQDN for the master Cozy
+    domain: String,       // Cozy's FQDN
     token: String,        // Persistent communication token
     displayName: String   // Name displayed alongside the master's updates
 }    
-```
-
-## Slaves
-
-DocType: `vinimaySlaves`
-```javascript
-{
-    domain: String,       // FQDN for the slave Cozy
-    token: String,        // Persistent communication token
-    displayName: String   // Name displayed in the slaves management panel
-}
 ```
