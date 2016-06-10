@@ -11,11 +11,11 @@ We detail here the specificities of each doctype. Additional fields, such as an 
 ## Masters
 
 DocType: `vinimayMasters`
-```
+```javascript
 {
     domain: String,       // FQDN for the master Cozy
     token: String,        // Persistent communication token
-    displayName: String   // Name displayed alongside the status updates coming from this master
+    displayName: String   // Name displayed alongside the master's updates
 }    
 ```
 
