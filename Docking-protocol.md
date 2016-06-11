@@ -39,8 +39,8 @@ When receiving this request, the server will decode the token (`TMP_TOKEN`), and
 ```javascript
 var base32 = require('thirty-two');
 
-var authToken  = AUTH_TOKEN.split("@")[0];
-var masterFQDN = AUTH_TOKEN.split("@")[1];
+var authToken  = TMP_TOKEN.split("@")[0];
+var masterFQDN = TMP_TOKEN.split("@")[1];
 ```
 
 After that, the slave's server will send a docking request to the master's server (using the master's FQDN previously decoded, `MASTER`), using Cozy's public routes. This request will contain the authentication token (`AUTH_TOKEN`), alongside the slave's owner name (as configured in Cozy, `OWNER_NAME`).
