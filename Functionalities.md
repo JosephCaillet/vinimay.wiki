@@ -34,7 +34,7 @@
  - Update his owns comments
  - Delete his own comments
 
-# Everybody
+# Everybody can :
 
 - Posts :
  - See public posts
