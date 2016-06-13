@@ -3,7 +3,7 @@
 - Posts :
  - View all posted posts
  - Create a new post
- - Define post's visibility (private, some friends, ceratins groups of friends, every friends, public)
+ - Define post's visibility (private, some friends, some groups of friends, every friends, public)
  - Update a post
  - Delete a post
  - Leave a comment
