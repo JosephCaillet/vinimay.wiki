@@ -1,6 +1,4 @@
-# Client-server API
-
-## Authentication
+# Authentication
 
 The authentication will be handled by the Passport framework.
 
@@ -15,14 +13,14 @@ POST /client/auth
 }
 ```
 
-## Un-authenticated requests
+# Un-authenticated requests
 
 If an un-authenticated request is sent, what happens depends on the request:
 
 * If the request is about retrieving data, only public content is sent
 * If the request is about creating, updating or deleting data, a `401 Unauthorized` HTTP error is sent and the request isn't processed further
 
-## Posts
+# Posts
 
 In all responses shown below, a post will be depicted as such:
 
@@ -48,9 +46,9 @@ Other fields are the post's author (formatted as `username@instanceUrl`), conten
 
 Finally, the two last fields indicate how much comments and reactions have been created for this post.
 
-### Creation
+## Creation
 
-#### Request
+### Request
 
 A post is created with a `POST` request on `/client/posts` as such:
 
@@ -65,7 +63,7 @@ POST /client/posts
 
 Post creation is allowed only from the server's owner.
 
-#### Response
+### Response
 
 If the post's creation was successful, the server will send the following response:
 
@@ -85,9 +83,9 @@ If the post's creation was successful, the server will send the following respon
 
 The object sent in this response describes the post created. The format is described below.
 
-### Retrieval
+## Retrieval
 
-#### Retrieve several posts
+### Retrieve several posts
 
 #### Request
 
@@ -154,7 +152,7 @@ If the posts' retrieval was successful, the server will send a response looking 
 ]
 ```
 
-#### Retrieve one post
+### Retrieve one post
 
 #### Request
 
@@ -184,9 +182,9 @@ If the post's exists, the server will send the following response:
 }]
 ```
 
-### Update
+## Update
 
-#### Request
+### Request
 
 An update on a post can be made using the post's timestamp ant its author's username, by specifying the fields to update and their new value:
 
@@ -198,7 +196,7 @@ PUT /client/posts/[author]/[ts]
 }
 ```
 
-#### Response
+### Response
 
 The response is similar to the post's creation:
 
@@ -216,9 +214,9 @@ The response is similar to the post's creation:
 }]
 ```
 
-### Deletion
+## Deletion
 
-#### Request
+### Request
 
 A post's deletion can be made using the post's timestamp and its author's username:
 
@@ -226,12 +224,12 @@ A post's deletion can be made using the post's timestamp and its author's userna
 DELETE /client/posts/[author]/[ts]
 ```
 
-#### Response
+### Response
 
 The deletion is confirmed with a `204 No Content` response.
 
 
-## Comments
+# Comments
 
 In all responses shown below, a comment will be depicted as such:
 
@@ -252,9 +250,9 @@ The following two fields are the creation date and the last edition date, as a t
 
 Other fields are the post's author (formatted as `username@instanceUrl`) and content.
 
-### Retrieval
+## Retrieval
 
-#### Request
+### Request
 
 Retrieving a range of comments can be done using the post's timestamp and its author's username, and request parameters to define the range:
 
@@ -272,7 +270,7 @@ GET /client/posts/[author]/[ts]/comments?from=1483484400&to=1491213194
 
 The `to` parameter is optional. If omitted, all comments created after a given timestamp will be sent.
 
-#### Response
+### Response
 
 If the comments' retrieval was successful, the server will send a response looking like this:
 
@@ -316,9 +314,9 @@ If the comments' retrieval was successful, the server will send a response looki
 ```
 
 
-### Creation
+## Creation
 
-#### Request
+### Request
 
 A comment is created with a `POST` request as such:
 
@@ -332,7 +330,7 @@ POST /client/posts/[author]/[ts]/comments
 
 Comment creation depends on the post's privacy: friends only for a "public" or "friends"-shared post, and only the server's owner for a "private" post.
 
-#### Response
+### Response
 
 If the comment's creation was successful, the server will send the following response:
 
@@ -351,9 +349,9 @@ If the comment's creation was successful, the server will send the following res
 
 The object sent in this response describes the comment created. The format is described below.
 
-### Update
+## Update
 
-#### Request
+### Request
 
 An update on a comment can be made using the comment's timestamp, by specifying the new content:
 
@@ -365,7 +363,7 @@ PUT /client/posts/[author]/[postTs]/comments/[comment_ts]
 }
 ```
 
-#### Response
+### Response
 
 The response is similar to the comment's creation:
 
@@ -382,9 +380,9 @@ The response is similar to the comment's creation:
 }]
 ```
 
-### Deletion
+## Deletion
 
-#### Request
+### Request
 
 A comment's deletion can be made using the comment's timestamp:
 
@@ -392,11 +390,11 @@ A comment's deletion can be made using the comment's timestamp:
 DELETE /client/posts/[author]/[postTs]/comments/[comment_ts]
 ```
 
-#### Response
+### Response
 
 The deletion is confirmed with a `204 No Content` response.
 
-## Reactions
+# Reactions
 
 In all responses shown below, a reaction will be depicted as such:
 
@@ -410,9 +408,9 @@ In all responses shown below, a reaction will be depicted as such:
 
 The two first fields are the author and the timestamp of the post the reaction has been posted on. The last field is the user (again, formatted as `username@instanceUrl`) the reaction is coming from.
 
-### Creation
+## Creation
 
-#### Request
+### Request
 
 A reaction is created with a `POST` request as such:
 
@@ -422,7 +420,7 @@ POST /client/posts/[author]/[ts]/reactions
 
 Reaction creation depends on the post's privacy: friends only for a "public" or "friends"-shared post, and only the server's owner for a "private" post.
 
-#### Response
+### Response
 
 If the reaction's creation was successful, the server will send the following response:
 
@@ -438,9 +436,9 @@ If the reaction's creation was successful, the server will send the following re
 
 The object sent in this response describes the reaction created. The format is described below.
 
-### Deletion
+## Deletion
 
-#### Request
+### Request
 
 A comment's deletion can be made using the reaction's timestamp:
 
@@ -448,13 +446,13 @@ A comment's deletion can be made using the reaction's timestamp:
 DELETE /client/posts/[post_author]/[postTs]/reactions/[reaction_author]
 ```
 
-#### Response
+### Response
 
 The deletion is confirmed with a `204 No Content` response.
 
-### Retrieval
+## Retrieval
 
-#### Request
+### Request
 
 Retrieving a range of reactions can be done using the post's timestamp and its author's username, and request parameters to define the range:
 
@@ -464,7 +462,7 @@ GET /client/posts/[author]/[ts]/comments?start=20&nb=10
 
 This request will retrieve 10 reactions between the 20th and the 30th most recents reactions (10 comments starting from the 20th most recent) on a given post.
 
-#### Response
+### Response
 
 If the reactions' retrieval was successful, the server will send a response looking like this:
 
@@ -495,17 +493,17 @@ If the reactions' retrieval was successful, the server will send a response look
 ]
 ```
 
-## Friend requests
+# Friend requests
 
-### Retrieval
+## Retrieval
 
-#### Request
+### Request
 
 ```http
 GET /client/profile
 ```
 
-#### Response
+### Response
 
 ```http
 200 OK
@@ -540,9 +538,9 @@ GET /client/profile
 }
 ```
 
-### Creation
+## Creation
 
-#### Request
+### Request
 
 To send a friend request, you need the url of your friend's server url:
 
@@ -554,15 +552,15 @@ POST /client/friends
 }
 ```
 
-#### Response
+### Response
 
 ```http
 202 Accepted
 ```
 
-### Acceptation / Refusal
+## Acceptation / Refusal
 
-#### Request
+### Request
 
 ```http
 PUT /client/friends/[user]
@@ -574,15 +572,15 @@ PUT /client/friends/[user]
 
 Whith `user` formated as `username@instanceUrl`
 
-#### Response
+### Response
 
 ```http
 202 Accepted
 ```
 
-### Deletion
+## Deletion
 
-#### Request
+### Request
 
 ```http
 DELETE /client/friends/[user]
@@ -590,7 +588,7 @@ DELETE /client/friends/[user]
 
 Whith `user` formated as `username@instanceUrl`
 
-#### Response
+### Response
 
 ```http
 202 Accepted
