@@ -14,4 +14,9 @@ An user action process in Vinimay will be made of the following steps:
 * The client receives the response from the server and edits the current display (with content or an informative status box)
 * The user gets a feedback on the action's processing
 
-Additionnaly, server-to-server interactions will occur on special occasions, for example on a relationship creation between two users. Both client-server and server-server APIs will be described in this document.
+Additionnaly, server-to-server interactions will occur on special occasions, for example on a relationship creation between two users.
+
+Both client-server and server-server APIs are described in the pages linked below:
+
+- [Client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API)
+- [Server to server API](https://github.com/JosephCaillet/vinimay/wiki/Server-to-server-API)
