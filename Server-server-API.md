@@ -1,10 +1,8 @@
-# Server-server API
-
-## Friend requests
+# Friend requests
 
 This section will rather describe the protocol followed by Vinimay to create a friendly relationship between two server than the API used only, even though it will also be described along the way.
 
-### Sending the request
+## Sending the request
 
 To clarify all further explanation, in this part, we'll use a scenario in which Alice asks Bob to be her friend (and Bob is OK with that). Alice is hosting her Vinimay instance on `vinimay-server1.com` and Bob's instance is on `vinimay-server2.com`
 
@@ -25,7 +23,7 @@ The `token` field here is a temporary randomly-generated token used to identify 
 
 *Note: from this moment on, if Bob tries to send a friend request to Alice, her server will reply with a `409 Conflict` HTTP error, telling Bob's server that a request is already ongoing.*
 
-### Refusing the request
+## Refusing the request
 
 Once Bob refused the request, its server will send this request to Alice's server:
 
@@ -40,9 +38,9 @@ DELETE vinimay-server1.com/server/friends
 
 For identification purposes, the temporary token Bob's server got from Alice's friend request has to be included in this request.
 
-### Accepting the request
+## Accepting the request
 
-#### Step 1: Token processing
+### Step 1: Token processing
 
 Once Bob accepted the request, it will initiate two [Diffie-Hellman](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) exchanges: one to compute the identifying token, the other to compute the token use for signing next requests.
 
@@ -83,7 +81,7 @@ Alice will then use these two packages to compute her two intermediary values an
 }
 ```
 
-#### Step 2: Confirming tokens have been processed
+### Step 2: Confirming tokens have been processed
 
 Now both servers have the necessary data to compute both tokens. As the last verification, and so that Alice's server is informed that the friendship is going on, Bob's server will send it a final request, containing Bob's profile's description:
 
@@ -101,7 +99,7 @@ POST vinimay-server1.com/server/friends
 
 Alice's server will check if the identifying token matches its computed value and will also check the request's signature (signing a request is described below). If everything is matching, it will reply with a `204 No Content` HTTP status, and a `417 Expectation failed` error if one of the tokens doesn't match.
 
-## Signing request
+# Signing request
 
 Authenticated requests much include two elements:
 
