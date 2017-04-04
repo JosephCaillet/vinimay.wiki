@@ -1,0 +1,142 @@
+# Server-server API
+
+## Friend requests
+
+This section will rather describe the protocol followed by Vinimay to create a friendly relationship between two server than the API used only, even though it will also be described along the way.
+
+### Sending the request
+
+To clarify all further explanation, in this part, we'll use a scenario in which Alice asks Bob to be her friend (and Bob is OK with that). Alice is hosting her Vinimay instance on `vinimay-server1.com` and Bob's instance is on `vinimay-server2.com`
+
+When Alice uses here client to send a friend request, the server retrieves the request, along with Alice's profile's description and send the following request to Bob's server:
+
+```http
+POST vinimay-server2.com/server/friends
+
+{
+	"from": "alice@vinimay-server1.com",
+	"to": "bob@vinimay-server2.com",
+	"description": "Hi, I'm Alice!",
+	"token": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
+}
+```
+
+The `token` field here is a temporary randomly-generated token used to identify the request and ensure someone won't try to act as Bob by accepting it (mandatory since the time frame between a request being sent and a request being accepted can be quite large).
+
+*Note: from this moment on, if Bob tries to send a friend request to Alice, her server will reply with a `409 Conflict` HTTP error, telling Bob's server that a request is already ongoing.*
+
+### Refusing the request
+
+Once Bob refused the request, its server will send this request to Alice's server:
+
+```http
+DELETE vinimay-server1.com/server/friends
+
+{
+	"requestAuthor": "alice@vinimay-server1.com",
+	"token": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
+}
+```
+
+For identification purposes, the temporary token Bob's server got from Alice's friend request has to be included in this request.
+
+### Accepting the request
+
+#### Step 1: Token processing
+
+Once Bob accepted the request, it will initiate two [Diffie-Hellman](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) exchanges: one to compute the identifying token, the other to compute the token use for signing next requests.
+
+As both servers are already communicating over a secure (HTTPS) channel, we don't need to add more security to the exchanges.
+
+Bob's server will compute two generators and prime numbers and send them both to Alice's server, along with its own intermediary values (called "mod" since they're both processed using modulos):
+
+```http
+POST vinimay-server1.com/server/friends
+
+{
+	"step": 1,
+	"requestAuthor": "alice@vinimay-server1.com",
+	"token": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
+	"idTokenDh": {
+		"generator": "02",
+		"prime": "dbd625c7de95d68bc229a63016a506cff4ff44ee5fe11aca8666ca2c0b490a5b",
+		"mod": "99e95fd7f9afe480c5983e9725fd65c51e10d5edf9f75cfd82805b3a0ce17e17"
+	},
+	"sigTokenDh": {
+		"generator": "02",
+		"prime": "88225ed5ae660b1d6d3d0f75f7916296875fe8e31d26ea229e87805e41bdb34b",
+		"mod": "836166128b49ad25feae9c6465bee7af7b90e023a08c2f72fb7673ebf4b6909a"
+	}
+}
+```
+
+For identification purposes, the temporary token Bob's server got from Alice's friend request has to be included in this request.
+
+Alice will then use these two packages to compute her two intermediary values and send them in the HTTP response:
+
+```http
+202 Accepted
+
+{
+	"idTokenMod": "732639488b9a88f518c20c8c6052de45547cc3e4db84cb056626e11bf039abce",
+	"sigTokenMod": "59cda028ac0d1a8d1f894a139570919ed535b28f794259b7df984142db811a54"
+}
+```
+
+#### Step 2: Confirming tokens have been processed
+
+Now both servers have the necessary data to compute both tokens. As the last verification, and so that Alice's server is informed that the friendship is going on, Bob's server will send it a final request, containing Bob's profile's description:
+
+```http
+POST vinimay-server1.com/server/friends
+
+{
+	"step": 2,
+	"requestAuthor": "alice@vinimay-server1.com",
+	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
+	"description": "Hi, I'm Bob",
+	"signature": "1cf26f380bb9825e4bc5b1e013c36ad6a42a585c8825fbead5baa5f393e29aff"
+}
+```
+
+Alice's server will check if the identifying token matches its computed value and will also check the request's signature (signing a request is described below). If everything is matching, it will reply with a `204 No Content` HTTP status, and a `417 Expectation failed` error if one of the tokens doesn't match.
+
+## Signing request
+
+Authenticated requests much include two elements:
+
+* A token identifying the user who made the request
+* A signature to ensure the request's integrity
+
+To compute a signature, we format all of the parameters in one single-line string, replace all commas (",") with ampersand ("&"), replace all colons (":") with equals signs ("="), encode it as a URI component, and compute a SHA256 checksum of the result.
+
+Let's take our previous request as an example. Here's what its body looks like without a signature:
+
+```json
+{
+	"step": 2,
+	"requestAuthor": "alice@vinimay-server1.com",
+	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
+	"description": "Hi, I'm Bob"
+}
+```
+
+Converted into a single-line string and process all of the replacements and the encoding, it results in this string:
+
+`step%3D2%26requestAuthor%3Dalice%40vinimay-server1.com%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
+
+Now all there is to do is compute the string's SHA256 checksum:
+
+`1cf26f380bb9825e4bc5b1e013c36ad6a42a585c8825fbead5baa5f393e29aff`
+
+And include it into the body to sign the request:
+
+```json
+{
+	"step": 2,
+	"requestAuthor": "alice@vinimay-server1.com",
+	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
+	"description": "Hi, I'm Bob",
+	"signature": "1cf26f380bb9825e4bc5b1e013c36ad6a42a585c8825fbead5baa5f393e29aff"
+}
+```
