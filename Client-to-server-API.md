@@ -1,6 +1,6 @@
 # Authentication
 
-The authentication will be handled by the Passport framework.
+The authentication will be handled by the [Passport](http://passportjs.org/) framework.
 
 A `POST` on `/client/auth` will result in processing authentication data sent by the client and decide whether or not its credentials are valid. If they are, the server will tell Passport to authenticate the user.
 
