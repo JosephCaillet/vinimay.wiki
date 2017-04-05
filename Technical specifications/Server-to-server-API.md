@@ -394,3 +394,93 @@ This will result in the following response:
 ```
 
 However, if the comment isn't Bob's, the server will respond with a `401 Unauthorized` status.
+
+# Reactions
+
+## Retrieve reactions
+
+The rules for Bob to retrieve reactions to one of Alice's post are the same as for retrieving the said post, and are described above.
+
+To retrieve all reactions on one of Alice's posts, Bob's server will isse the following request (using the post's timestamp):
+
+```http
+GET vinimay-server1.com/server/posts/[ts]/reactions?idToken=[identification_token]&signature=[signature]
+```
+
+If Bob isn't authorised to retrieve these reactions, Alice's server will respond with a `401 Unauthorized` status. Else, the response will look like this:
+
+```http
+200 OK
+
+[
+	{
+		"postAuthor": "alice@vinimay-server1.com",
+		"postTs": 1483484400,
+		"author": "charlie@vinimay-server3.com"
+	},
+	{
+		"postAuthor": "alice@vinimay-server1.com",
+		"postTs": 1483484400,
+		"author": "babolivier@vinimay.example.fr"
+	},
+	{
+		"postAuthor": "alice@vinimay-server1.com",
+		"postTs": 1483484400,
+		"author": "jcaillet@example.com"
+	}
+	{
+		"postAuthor": "alice@vinimay-server1.com",
+		"postTs": 1483484400,
+		"author": "fbar@example.com"
+	}
+]
+
+```
+
+## Add a reaction
+
+The rules for Bob to be able to react to one of Alice's post are the same as for him to see the reactions to the said posts.
+
+He can react by sending the following request:
+
+```http
+POST vinimay-server1.com/server/posts/[ts]/reactions
+
+{
+	"idToken": [identification_token],
+	"signature": [signature]
+}
+```
+
+If Bob isn't authorised to add this reactions, Alice's server will respond with a `401 Unauthorized` status. Else, the response will look like this:
+
+```http
+200 OK
+
+[{
+	"postAuthor": "alice@vinimay-server1.com",
+	"postTs": 1483484400,
+	"author": "charlie@vinimay-server3.com"
+}]
+```
+
+## Remove a reaction
+
+Bob can only remove a reaction he added.
+
+To do so, his server will send the following request:
+
+```http
+DELETE vinimay-server1.com/server/posts/[ts]/reactions
+
+{
+	"idToken": [identification_token],
+	"signature": [signature]
+}
+```
+
+If Bob isn't authorised to remove this reactions, Alice's server will respond with a `401 Unauthorized` status. Else, the response will look like this:
+
+```http
+200 OK
+```
