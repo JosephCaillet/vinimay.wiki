@@ -401,7 +401,7 @@ However, if the comment isn't Bob's, the server will respond with a `401 Unautho
 
 The rules for Bob to retrieve reactions to one of Alice's post are the same as for retrieving the said post, and are described above.
 
-To retrieve all reactions on one of Alice's posts, Bob's server will isse the following request (using the post's timestamp):
+To retrieve all reactions on one of Alice's posts, Bob's server will issue the following request (using the post's timestamp):
 
 ```http
 GET vinimay-server1.com/server/posts/[ts]/reactions?idToken=[identification_token]&signature=[signature]
