@@ -58,7 +58,7 @@ For identification purposes, the temporary token Bob's server got from Alice's f
 
 ### Step 1: Token processing
 
-Once Bob accepted the request, it will initiate two [Diffie-Hellman](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) exchanges: one to compute the identifying token, the other to compute the token use for signing next requests.
+Once Bob accepted the request, it will initiate two [Diffie-Hellman](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) exchanges: one to compute the identification token, the other to compute the token use for signing next requests.
 
 As both servers are already communicating over a secure (HTTPS) channel, we don't need to add more security to the exchanges.
 
@@ -112,13 +112,13 @@ POST vinimay-server1.com/server/friends
 }
 ```
 
-Alice's server will check if the identifying token matches its computed value and will also check the request's signature (signing a request is described below). If everything is matching, it will reply with a `204 No Content` HTTP status, and a `417 Expectation failed` error if one of the tokens doesn't match.
+Alice's server will check if the identification token matches its computed value and will also check the request's signature (signing a request is described below). If everything is matching, it will reply with a `204 No Content` HTTP status, and a `417 Expectation failed` error if one of the tokens doesn't match.
 
 # Signing request
 
 Authenticated requests much include two elements:
 
-* A token identifying the user who made the request
+* An identification token identifying the user who made the request
 * A signature to ensure the request's integrity
 
 To compute a signature, we format all of the parameters in one single-line string, replace all commas (",") with ampersand ("&"), replace all colons (":") with equals signs ("="), add the request URL (domain + path) and HTTP verb at the begining of the string (still using ampersands as separators), encode it as a URI component, and compute a SHA256 checksum of the result.
@@ -136,9 +136,15 @@ POST vinimay-server1.com/server/friends
 }
 ```
 
-Converted into a single-line string and process all of the replacements and the encoding, it results in this string:
+Converted into a single-line string and process all of the replacements, it results in this string:
+
+`POST&vinimay-server1.com/server/friends&step=2&tempToken=b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e&idToken=225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433&description=Hi, I\'m Bob`
+
+Which, once encoded, will give this string:
 
 `POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
+
+*Note: if the request is a GET, the parameters will be within the URL. For example, `GET vinimay-server1.com/server/posts?token=hello` will result in `GET&vinimay-server1.com/server/posts&token=hello`, which gets encoded into `GET%26vinimay-server1.com%2Fserver%2Fposts%26token%3Dhello`*
 
 Now we'll compute the signature by using a HMAC hashing function using the SHA256 algorithm and passing it the signing token and the string we previously created. In Node.js, this will translate as:
 
@@ -148,7 +154,7 @@ var crypto = require("crypto");
 var str = "POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
 var sigToken = "6f1a9a8f8b04338112109b3c950cde7197cb1173652e12da98ee81941e509516";
 
-var signature = crypto.createHmac("sha256", sigToken).update("str").digest("hex");
+var signature = crypto.createHmac("sha256", sigToken).update(str).digest("hex");
 
 ```
 
@@ -169,3 +175,222 @@ POST vinimay-server1.com/server/friends
 	"signature": "23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159"
 }
 ```
+
+# Posts
+
+## Retrieve several posts
+
+For Bob to retrieve Alice's post, her server must send the following request:
+
+```http
+GET vinimay-server1.com/server/posts?start=20&nb=10&idToken=[identification_token]&signature=[signature]
+```
+
+The `start` and `nb` parameters are used the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieve-several-posts).
+
+In the same way, Bob's server can retrieve from a given time frame:
+
+```http
+GET vinimay-server1.com/server/posts?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
+```
+
+These requests will result in a response looking like this:
+
+```http
+200 OK
+
+[
+	{
+		"creationTs": 1483484600,
+		"lastEditTs": 1483484600,
+		"author": "jdoe@example.com",
+		"content": "Hello my friends",
+		"privacy": "friends",
+		"comments": 5,
+		"reactions": 17
+	},
+	{
+		"creationTs": 1483484500,
+		"lastEditTs": 1483484500,
+		"author": "jdoe@example.com",
+		"content": "This is a status",
+		"privacy": "public",
+		"comments": 2,
+		"reactions": 30
+	},
+	{
+		"creationTs": 1483484400,
+		"lastEditTs": 1483484400,
+		"author": "jdoe@example.com",
+		"content": "Hello world",
+		"privacy": "public",
+		"comments": 6,
+		"reactions": 10
+	}
+]
+```
+
+## Retrieve one post
+
+Bob's server can retrieve a single post from Alice's using the post's timestamp:
+
+```http
+GET vinimay-server1.com/server/posts/[ts]?idToken=[identification_token]&signature=[signature]
+```
+
+The response will look like this:
+
+```http
+200 OK
+
+[{
+	"creationTs": 1483484600,
+	"lastEditTs": 1483484600,
+	"author": "jdoe@example.com",
+	"content": "Hello my friends",
+	"privacy": "friends",
+	"comments": 5,
+	"reactions": 17
+}]
+```
+## Privacy notice
+
+In no case such requests will respond with posts for which the privacy setting is set to `private`. If a token and a signature from a valid friend is provided, Alice's server will send back the posts shared with a `friends` or `public` privacy setting.
+
+If the token or the signature (or both) is omitted, or if it doesn't match with one of Alice's friends, only the public posts will be sent in the response.
+
+# Comments
+
+## Retrieving comments on a post
+
+Bob can retrieve comments on one of Alice's posts only if he can retrieve the said post.
+
+If the post's privacy is `friends`, Alice's server will serve the comments only if both a token and a signature from a valid friend are provided. If not, Alice's server will respond with a `401 Unauthorized` HTTP response.
+
+If the token or the signature (or both) is omitted, or if it doesn't match with one of Alice's friends, Alice's server will respond with the comments only if the post's privacy is `public`. Else, it will respond with a `401 Unauthorized` HTTP response.
+
+```http
+GET vinimay-server1.com/server/posts/[ts]/comments?start=20&nb=10&idToken=[identification_token]&signature=[signature]
+GET vinimay-server1.com/server/posts/[ts]/comments?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
+```
+
+These requests work the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieval-1).
+
+If Bob's server can retrieve the comments it requested, the response will look like this:
+
+```http
+200 OK
+
+[
+	{
+		"postAuthor": "fbar@example.com",
+		"postTs": 1483484400,
+		"creationTs": 1483484700,
+		"lastEditTs": 1483484700,
+		"author": "jdoe@example.com",
+		"content": "Another comment!"
+	},
+	{
+		"postAuthor": "fbar@example.com",
+		"postTs": 1483484400,
+		"creationTs": 1483484600,
+		"lastEditTs": 1483484600,
+		"author": "jdoe@example.com",
+		"content": "This is a second comment"
+	},
+	{
+		"postAuthor": "fbar@example.com",
+		"postTs": 1483484400,
+		"creationTs": 1483484500,
+		"lastEditTs": 1483484500,
+		"author": "jdoe@example.com",
+		"content": "This is a comment"
+	},
+	{
+		"postAuthor": "fbar@example.com",
+		"postTs": 1483484400,
+		"creationTs": "1483485400",
+		"lastEditTs": "1483485400",
+		"author": "jdoe@example.com",
+		"content": "Hello world"
+	}
+]
+```
+
+## Post a comment
+
+If Bob wants to comment on Alice's post, his server will issue the following request:
+
+```http
+POST vinimay-server1.com/server/posts/[ts]/comments
+
+{
+	"idToken": [identification_token],
+	"content": "Hello Alice",
+	"signature": [signature]
+}
+```
+
+The rules stating whether Bob can post a comment on Alice's post are the same as retrieving comments on the said post, and are listed in the previous section.
+
+If Bob can send a comment on this post, his server will issue the following response:
+
+```http
+201 Created
+
+[{
+	"postAuthor": "alice@vinimay-server1.com",
+	"postTs": 1483484400,
+	"creationTs": "1483485400",
+	"lastEditTs": "1483485400",
+	"author": "bob@vinimay-server2.com",
+	"content": "Hello Alice"
+}]
+```
+
+## Update a comment
+
+Bob can only update its own comments. If the comment is on one of Alice's posts, its server will issue the following request (using the comments's timestamp):
+
+```http
+PUT vinimay-server1.com/server/posts/[post_ts]/comments/[comment_ts]
+
+{
+	"idToken": [identification_token],
+	"content": "Hello, I'm Bob",
+	"signature": [signature]
+}
+```
+
+This will result in the following response:
+
+```http
+200 OK
+
+[{
+	"postAuthor": "alice@vinimay-server1.com",
+	"postTs": 1483484400,
+	"creationTs": "1483485400",
+	"lastEditTs": "1483486400",
+	"author": "bob@vinimay-server2.com",
+	"content": "Hello Alice"
+}]
+```
+
+However, if the comment isn't Bob's, the server will respond with a `401 Unauthorized` status.
+
+## Delete a comment
+
+Bob's server can only delete its own comments. If the comment is on one of Alice's posts, its server will issue the following request (using the comments's timestamp):
+
+```http
+DELETE vinimay-server1.com/server/posts/[post_ts]/comments/[comment_ts]
+```
+
+This will result in the following response:
+
+```http
+200 OK
+```
+
+However, if the comment isn't Bob's, the server will respond with a `401 Unauthorized` status.
