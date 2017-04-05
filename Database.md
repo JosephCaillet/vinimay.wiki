@@ -1,5 +1,5 @@
 # Database
-Datas are stored with sqlite. The following data are stored:
+Datas are stored in a relational database management system. The following data are stored:
 
 * Post : a content posted by a user, to share something with other users, as defined by the post privacy (public, friend, private).
 * Comment : a short text, posted in reaction to a comment.
