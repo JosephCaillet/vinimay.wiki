@@ -1,5 +1,3 @@
-# Technical specification
-
 Vinimay will use a client-server architecture. This means it'll be made of two components:
 
 * A server interacting with the database and managing the data. Its role is to define data models within the application, to process data creation, edition and deletion coming from the client, and retrieving data as requested by the client.
