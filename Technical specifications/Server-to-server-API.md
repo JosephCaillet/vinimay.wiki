@@ -1,7 +1,7 @@
 In this document, we'll consider two users:
 
-* Alice, using a server hosted at `vinimay-server1.com`
-* Bob, using a server hosted at `vinimay-server2.com`
+* Alice, using a server hosted at `alice-server.com`
+* Bob, using a server hosted at `bob-server.com`
 
 # Friend requests
 
@@ -14,11 +14,10 @@ To clarify all further explanation, in this part, we'll use a scenario in which 
 When Alice uses here client to send a friend request, the server retrieves the request, along with Alice's profile's description and send the following request to Bob's server:
 
 ```http
-POST vinimay-server2.com/server/friends
+POST bob@bob-server.com/server/friends
 
 {
-	"from": "alice@vinimay-server1.com",
-	"to": "bob@vinimay-server2.com",
+	"from": "alice@alice-server.com",
 	"description": "Hi, I'm Alice!",
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
 }
@@ -33,7 +32,7 @@ The `token` field here is a temporary randomly-generated token used to identify 
 Alice can cancel her request at any time. If she does so, her server will send the following request:
 
 ```http
-DELETE vinimay-server2.com/server/friends
+DELETE alice@bob-server.com/server/friends
 
 {
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
@@ -45,7 +44,7 @@ DELETE vinimay-server2.com/server/friends
 Once Bob refused the request, its server will send this request to Alice's server:
 
 ```http
-DELETE vinimay-server1.com/server/friends
+DELETE alice@alice-server.com/server/friends
 
 {
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
@@ -65,7 +64,7 @@ As both servers are already communicating over a secure (HTTPS) channel, we don'
 Bob's server will compute two generators and prime numbers and send them both to Alice's server, along with its own intermediary values (called "mod" since they're both processed using modulos):
 
 ```http
-POST vinimay-server1.com/server/friends
+POST alice@alice-server.com/server/friends
 
 {
 	"step": 1,
@@ -101,14 +100,14 @@ Alice will then use these two packages to compute her two intermediary values an
 Now both servers have the necessary data to compute both tokens. As the last verification, and so that Alice's server is informed that the friendship is going on, Bob's server will send it a final request, containing Bob's profile's description:
 
 ```http
-POST vinimay-server1.com/server/friends
+POST alice@alice-server.com/server/friends
 
 {
 	"step": 2,
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob",
-	"signature": "23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159"
+	"signature": "10fe0e59f461f3a7897a43e6674d28e9c606fdfb70001c0c21bde5e162d0292a"
 }
 ```
 
@@ -126,7 +125,7 @@ To compute a signature, we format all of the parameters in one single-line strin
 Let's take our previous request as an example. Here's what it looks like without a signature:
 
 ```http
-POST vinimay-server1.com/server/friends
+POST alice@alice-server.com/server/friends
 
 {
 	"step": 2,
@@ -138,20 +137,20 @@ POST vinimay-server1.com/server/friends
 
 Converted into a single-line string and process all of the replacements, it results in this string:
 
-`POST&vinimay-server1.com/server/friends&step=2&tempToken=b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e&idToken=225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433&description=Hi, I\'m Bob`
+`POST&alice@alice-server.com/server/friends&step=2&tempToken=b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e&idToken=225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433&description=Hi, I\'m Bob`
 
 Which, once encoded, will give this string:
 
-`POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
+`POST%26alice%40alice-server.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
 
-*Note: if the request is a GET, the parameters will be within the URL. For example, `GET vinimay-server1.com/server/posts?token=hello` will result in `GET&vinimay-server1.com/server/posts&token=hello`, which gets encoded into `GET%26vinimay-server1.com%2Fserver%2Fposts%26token%3Dhello`*
+*Note: if the request is a GET, the parameters will be within the URL. For example, `GET alice-server.com/server/posts?token=hello` will result in `GET&alice-server.com/server/posts&token=hello`, which gets encoded into `GET%26alice-server.com%2Fserver%2Fposts%26token%3Dhello`*
 
 Now we'll compute the signature by using a HMAC hashing function using the SHA256 algorithm and passing it the signing token and the string we previously created. In Node.js, this will translate as:
 
 ```node
 var crypto = require("crypto");
 
-var str = "POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
+var str = "POST%26alice%40alice-server.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
 var sigToken = "6f1a9a8f8b04338112109b3c950cde7197cb1173652e12da98ee81941e509516";
 
 var signature = crypto.createHmac("sha256", sigToken).update(str).digest("hex");
@@ -160,19 +159,19 @@ var signature = crypto.createHmac("sha256", sigToken).update(str).digest("hex");
 
 With this example, our signature should look like something like this:
 
-`23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159`
+`10fe0e59f461f3a7897a43e6674d28e9c606fdfb70001c0c21bde5e162d0292a`
 
 And include it into the body to sign the request:
 
 ```http
-POST vinimay-server1.com/server/friends
+POST alice@alice-server.com/server/friends
 
 {
 	"step": 2,
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob",
-	"signature": "23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159"
+	"signature": "10fe0e59f461f3a7897a43e6674d28e9c606fdfb70001c0c21bde5e162d0292a"
 }
 ```
 
@@ -183,7 +182,7 @@ POST vinimay-server1.com/server/friends
 For Bob to retrieve Alice's post, her server must send the following request:
 
 ```http
-GET vinimay-server1.com/server/posts?start=20&nb=10&idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/server/posts?start=20&nb=10&idToken=[identification_token]&signature=[signature]
 ```
 
 The `start` and `nb` parameters are used the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieve-several-posts).
@@ -191,7 +190,7 @@ The `start` and `nb` parameters are used the same way as in the [client to serve
 In the same way, Bob's server can retrieve from a given time frame:
 
 ```http
-GET vinimay-server1.com/server/posts?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/server/posts?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
 ```
 
 These requests will result in a response looking like this:
@@ -235,7 +234,7 @@ These requests will result in a response looking like this:
 Bob's server can retrieve a single post from Alice's using the post's timestamp:
 
 ```http
-GET vinimay-server1.com/server/posts/[ts]?idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/server/posts/[ts]?idToken=[identification_token]&signature=[signature]
 ```
 
 The response will look like this:
@@ -243,7 +242,7 @@ The response will look like this:
 ```http
 200 OK
 
-[{
+{
 	"creationTs": 1483484600,
 	"lastEditTs": 1483484600,
 	"author": "jdoe@example.com",
@@ -251,7 +250,7 @@ The response will look like this:
 	"privacy": "friends",
 	"comments": 5,
 	"reactions": 17
-}]
+}
 ```
 ## Privacy notice
 
@@ -270,8 +269,8 @@ If the post's privacy is `friends`, Alice's server will serve the comments only 
 If the token or the signature (or both) is omitted, or if it doesn't match with one of Alice's friends, Alice's server will respond with the comments only if the post's privacy is `public`. Else, it will respond with a `401 Unauthorized` HTTP response.
 
 ```http
-GET vinimay-server1.com/server/posts/[ts]/comments?start=20&nb=10&idToken=[identification_token]&signature=[signature]
-GET vinimay-server1.com/server/posts/[ts]/comments?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/server/posts/[ts]/comments?start=20&nb=10&idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/server/posts/[ts]/comments?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
 ```
 
 These requests work the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieval-1).
@@ -283,7 +282,6 @@ If Bob's server can retrieve the comments it requested, the response will look l
 
 [
 	{
-		"postAuthor": "fbar@example.com",
 		"postTs": 1483484400,
 		"creationTs": 1483484700,
 		"lastEditTs": 1483484700,
@@ -291,7 +289,6 @@ If Bob's server can retrieve the comments it requested, the response will look l
 		"content": "Another comment!"
 	},
 	{
-		"postAuthor": "fbar@example.com",
 		"postTs": 1483484400,
 		"creationTs": 1483484600,
 		"lastEditTs": 1483484600,
@@ -299,7 +296,6 @@ If Bob's server can retrieve the comments it requested, the response will look l
 		"content": "This is a second comment"
 	},
 	{
-		"postAuthor": "fbar@example.com",
 		"postTs": 1483484400,
 		"creationTs": 1483484500,
 		"lastEditTs": 1483484500,
@@ -307,7 +303,6 @@ If Bob's server can retrieve the comments it requested, the response will look l
 		"content": "This is a comment"
 	},
 	{
-		"postAuthor": "fbar@example.com",
 		"postTs": 1483484400,
 		"creationTs": "1483485400",
 		"lastEditTs": "1483485400",
@@ -322,12 +317,12 @@ If Bob's server can retrieve the comments it requested, the response will look l
 If Bob wants to comment on Alice's post, his server will issue the following request:
 
 ```http
-POST vinimay-server1.com/server/posts/[ts]/comments
+POST alice@alice-server.com/server/posts/[ts]/comments
 
 {
-	"idToken": [identification_token],
+	"idToken": "[identification_token]",
 	"content": "Hello Alice",
-	"signature": [signature]
+	"signature": "[signature]"
 }
 ```
 
@@ -338,14 +333,13 @@ If Bob can send a comment on this post, his server will issue the following resp
 ```http
 201 Created
 
-[{
-	"postAuthor": "alice@vinimay-server1.com",
+{
 	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483485400",
-	"author": "bob@vinimay-server2.com",
+	"author": "bob@bob-server.com",
 	"content": "Hello Alice"
-}]
+}
 ```
 
 ## Update a comment
@@ -353,12 +347,12 @@ If Bob can send a comment on this post, his server will issue the following resp
 Bob can only update its own comments. If the comment is on one of Alice's posts, its server will issue the following request (using the comments's timestamp):
 
 ```http
-PUT vinimay-server1.com/server/posts/[post_ts]/comments/[comment_ts]
+PUT alice@alice-server.com/server/posts/[post_ts]/comments/[comment_ts]
 
 {
-	"idToken": [identification_token],
+	"idToken": "[identification_token]",
 	"content": "Hello, I'm Bob",
-	"signature": [signature]
+	"signature": "[signature]"
 }
 ```
 
@@ -367,14 +361,13 @@ This will result in the following response:
 ```http
 200 OK
 
-[{
-	"postAuthor": "alice@vinimay-server1.com",
+{
 	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483486400",
-	"author": "bob@vinimay-server2.com",
+	"author": "bob@bob-server.com",
 	"content": "Hello Alice"
-}]
+}
 ```
 
 However, if the comment isn't Bob's, the server will respond with a `401 Unauthorized` status.
@@ -384,7 +377,7 @@ However, if the comment isn't Bob's, the server will respond with a `401 Unautho
 Bob's server can only delete its own comments. If the comment is on one of Alice's posts, its server will issue the following request (using the comments's timestamp):
 
 ```http
-DELETE vinimay-server1.com/server/posts/[post_ts]/comments/[comment_ts]
+DELETE alice@alice-server.com/server/posts/[post_ts]/comments/[comment_ts]
 ```
 
 This will result in the following response:
@@ -404,7 +397,7 @@ The rules for Bob to retrieve reactions to one of Alice's post are the same as f
 To retrieve all reactions on one of Alice's posts, Bob's server will isse the following request (using the post's timestamp):
 
 ```http
-GET vinimay-server1.com/server/posts/[ts]/reactions?idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/server/posts/[ts]/reactions?idToken=[identification_token]&signature=[signature]
 ```
 
 If Bob isn't authorised to retrieve these reactions, Alice's server will respond with a `401 Unauthorized` status. Else, the response will look like this:
@@ -414,22 +407,22 @@ If Bob isn't authorised to retrieve these reactions, Alice's server will respond
 
 [
 	{
-		"postAuthor": "alice@vinimay-server1.com",
+		"postAuthor": "alice@alice-server.com",
 		"postTs": 1483484400,
 		"author": "charlie@vinimay-server3.com"
 	},
 	{
-		"postAuthor": "alice@vinimay-server1.com",
+		"postAuthor": "alice@alice-server.com",
 		"postTs": 1483484400,
 		"author": "babolivier@vinimay.example.fr"
 	},
 	{
-		"postAuthor": "alice@vinimay-server1.com",
+		"postAuthor": "alice@alice-server.com",
 		"postTs": 1483484400,
 		"author": "jcaillet@example.com"
 	}
 	{
-		"postAuthor": "alice@vinimay-server1.com",
+		"postAuthor": "alice@alice-server.com",
 		"postTs": 1483484400,
 		"author": "fbar@example.com"
 	}
@@ -444,11 +437,11 @@ The rules for Bob to be able to react to one of Alice's post are the same as for
 He can react by sending the following request:
 
 ```http
-POST vinimay-server1.com/server/posts/[ts]/reactions
+POST alice@alice-server.com/server/posts/[ts]/reactions
 
 {
-	"idToken": [identification_token],
-	"signature": [signature]
+	"idToken": "[identification_token]",
+	"signature": "[signature]"
 }
 ```
 
@@ -457,11 +450,10 @@ If Bob isn't authorised to add this reactions, Alice's server will respond with 
 ```http
 200 OK
 
-[{
-	"postAuthor": "alice@vinimay-server1.com",
+{
 	"postTs": 1483484400,
 	"author": "charlie@vinimay-server3.com"
-}]
+}
 ```
 
 ## Remove a reaction
@@ -471,11 +463,11 @@ Bob can only remove a reaction he added.
 To do so, his server will send the following request:
 
 ```http
-DELETE vinimay-server1.com/server/posts/[ts]/reactions
+DELETE alice@alice-server.com/server/posts/[ts]/reactions
 
 {
-	"idToken": [identification_token],
-	"signature": [signature]
+	"idToken": "[identification_token]",
+	"signature": "[signature]"
 }
 ```
 
