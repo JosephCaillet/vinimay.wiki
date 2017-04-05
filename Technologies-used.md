@@ -3,7 +3,7 @@
 ## Server side
 
 * Node.js: web sever
-* Passport: authentication
+* [Passport](http://passportjs.org/): authentication
 * Relational database management system: sqlite
 
 ## Client side
