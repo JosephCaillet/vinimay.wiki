@@ -14,7 +14,9 @@ An user action process in Vinimay will be made of the following steps:
 
 Additionally, server-to-server interactions will occur on special occasions, for example on a relationship creation between two users.
 
-Both client-server and server-server APIs are described in the pages linked below:
+Client-server, server-server APIs, and other technical information are described in the pages linked below:
 
+- [Technologies used](https://github.com/JosephCaillet/vinimay/wiki/Technologies-used)
+- [Database (data model)](https://github.com/JosephCaillet/vinimay/wiki/Database)
 - [Client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API)
 - [Server to server API](https://github.com/JosephCaillet/vinimay/wiki/Server-to-server-API)
