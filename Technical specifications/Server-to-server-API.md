@@ -148,7 +148,7 @@ var crypto = require("crypto");
 var str = "POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
 var sigToken = "6f1a9a8f8b04338112109b3c950cde7197cb1173652e12da98ee81941e509516";
 
-var signature = crypto.createHmac("sha256", sigToken).update("str").digest("hex");
+var signature = crypto.createHmac("sha256", sigToken).update(str).digest("hex");
 
 ```
 
@@ -169,3 +169,10 @@ POST vinimay-server1.com/server/friends
 	"signature": "23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159"
 }
 ```
+
+# Posts
+
+For Alice to retrieve Bob's post, her server must send the following request:
+
+```http
+GET vinimay-server1
