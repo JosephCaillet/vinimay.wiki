@@ -15,13 +15,25 @@ POST vinimay-server2.com/server/friends
 	"from": "alice@vinimay-server1.com",
 	"to": "bob@vinimay-server2.com",
 	"description": "Hi, I'm Alice!",
-	"token": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
 }
 ```
 
 The `token` field here is a temporary randomly-generated token used to identify the request and ensure someone won't try to act as Bob by accepting it (mandatory since the time frame between a request being sent and a request being accepted can be quite large).
 
 *Note: from this moment on, if Bob tries to send a friend request to Alice, her server will reply with a `409 Conflict` HTTP error, telling Bob's server that a request is already ongoing.*
+
+## Cancelling the request
+
+Alice can cancel her request at any time. If she does so, her server will send the following request:
+
+```http
+DELETE vinimay-server2.com/server/friends
+
+{
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
+} 
+```
 
 ## Refusing the request
 
@@ -31,8 +43,7 @@ Once Bob refused the request, its server will send this request to Alice's serve
 DELETE vinimay-server1.com/server/friends
 
 {
-	"requestAuthor": "alice@vinimay-server1.com",
-	"token": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e"
 }
 ```
 
@@ -53,8 +64,7 @@ POST vinimay-server1.com/server/friends
 
 {
 	"step": 1,
-	"requestAuthor": "alice@vinimay-server1.com",
-	"token": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idTokenDh": {
 		"generator": "02",
 		"prime": "dbd625c7de95d68bc229a63016a506cff4ff44ee5fe11aca8666ca2c0b490a5b",
@@ -90,10 +100,10 @@ POST vinimay-server1.com/server/friends
 
 {
 	"step": 2,
-	"requestAuthor": "alice@vinimay-server1.com",
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob",
-	"signature": "1cf26f380bb9825e4bc5b1e013c36ad6a42a585c8825fbead5baa5f393e29aff"
+	"signature": "e4a794cc52683550f30a44602d1965c8bc285bba06ae4f3f121f38ec645f7e8f"
 }
 ```
 
@@ -113,7 +123,7 @@ Let's take our previous request as an example. Here's what its body looks like w
 ```json
 {
 	"step": 2,
-	"requestAuthor": "alice@vinimay-server1.com",
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob"
 }
@@ -121,20 +131,20 @@ Let's take our previous request as an example. Here's what its body looks like w
 
 Converted into a single-line string and process all of the replacements and the encoding, it results in this string:
 
-`step%3D2%26requestAuthor%3Dalice%40vinimay-server1.com%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
+`step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
 
 Now all there is to do is compute the string's SHA256 checksum:
 
-`1cf26f380bb9825e4bc5b1e013c36ad6a42a585c8825fbead5baa5f393e29aff`
+`e4a794cc52683550f30a44602d1965c8bc285bba06ae4f3f121f38ec645f7e8f`
 
 And include it into the body to sign the request:
 
 ```json
 {
 	"step": 2,
-	"requestAuthor": "alice@vinimay-server1.com",
+	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob",
-	"signature": "1cf26f380bb9825e4bc5b1e013c36ad6a42a585c8825fbead5baa5f393e29aff"
+	"signature": "e4a794cc52683550f30a44602d1965c8bc285bba06ae4f3f121f38ec645f7e8f"
 }
 ```
