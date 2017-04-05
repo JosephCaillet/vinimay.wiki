@@ -1,10 +1,15 @@
+In this document, we'll consider two users:
+
+* Alice, using a server hosted at `vinimay-server1.com`
+* Bob, using a server hosted at `vinimay-server2.com`
+
 # Friend requests
 
 This section will rather describe the protocol followed by Vinimay to create a friendly relationship between two server than the API used only, even though it will also be described along the way.
 
 ## Sending the request
 
-To clarify all further explanation, in this part, we'll use a scenario in which Alice asks Bob to be her friend (and Bob is OK with that). Alice is hosting her Vinimay instance on `vinimay-server1.com` and Bob's instance is on `vinimay-server2.com`
+To clarify all further explanation, in this part, we'll use a scenario in which Alice asks Bob to be her friend (and Bob is OK with that).
 
 When Alice uses here client to send a friend request, the server retrieves the request, along with Alice's profile's description and send the following request to Bob's server:
 
@@ -133,9 +138,21 @@ Converted into a single-line string and process all of the replacements and the 
 
 `step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
 
-Now all there is to do is compute the string's SHA256 checksum:
+Now we'll compute the signature by using a HMAC hashing function using the SHA256 algorithm and passing it the signing token and the string we previously created. In Node.js, this will translate as:
 
-`e4a794cc52683550f30a44602d1965c8bc285bba06ae4f3f121f38ec645f7e8f`
+```node
+var crypto = require("crypto");
+
+var str = "step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
+var sigToken = "6f1a9a8f8b04338112109b3c950cde7197cb1173652e12da98ee81941e509516";
+
+var signature = crypto.createHmac("sha256", sigToken).update("str").digest("hex");
+
+```
+
+With this example, our signature should look like something like this:
+
+`d69b7693056be9e378581327b6efa7a26416fcb866f91c94614046c9306cd630`
 
 And include it into the body to sign the request:
 
