@@ -1,19 +1,17 @@
-# Technologies used
+# Frameworks & libs
 
-## Frameworks & libs
-
-### Server side
+## Server side
 
 * Node.js: web sever
 * Passport: authentication
 * Relational database management system: sqlite
 
-### Client side
+## Client side
 
 * Web browser: Firefox, Brave
 * Web framework: Angular
 
-## Development software
+# Development software
 
 * Data model conception: JMerise
 * Version control system: git
