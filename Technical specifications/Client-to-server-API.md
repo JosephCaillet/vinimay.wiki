@@ -432,7 +432,7 @@ If the reaction's creation was successful, the server will send the following re
 }]
 ```
 
-The object sent in this response describes the reaction created. The format is described below.
+The object sent in this response describes the reaction created. The format is described above.
 
 ## Deletion
 
