@@ -1,8 +1,6 @@
 # Authentication
 
-The authentication will be handled by the [Passport](http://passportjs.org/) framework.
-
-A `POST` on `/client/auth` will result in processing authentication data sent by the client and decide whether or not its credentials are valid. If they are, the server will tell Passport to authenticate the user.
+A `POST` on `/client/auth` will result in processing authentication data sent by the client and decide whether or not its credentials are valid.
 
 ```http
 POST /client/auth
@@ -97,7 +95,7 @@ GET /client/posts?start=20&nb=10
 
 This request will retrieve 10 posts between the 20th and the 30th most recents posts (10 posts starting from the 20th most recent).
 
-Additionnaly, retrieval of posts can be made using timestamps:
+Additionally, retrieval of posts can be made using timestamps:
 
 ```http
 GET /client/posts?from=1483484400&to=1491213194
@@ -570,7 +568,7 @@ PUT /client/friends/[user]
 }
 ```
 
-Whith `user` formated as `username@instanceUrl`
+With `user` formatted as `username@instanceUrl`
 
 ### Response
 
@@ -586,7 +584,7 @@ Whith `user` formated as `username@instanceUrl`
 DELETE /client/friends/[user]
 ```
 
-Whith `user` formated as `username@instanceUrl`
+With `user` formatted as `username@instanceUrl`
 
 ### Response
 
