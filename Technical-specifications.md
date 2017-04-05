@@ -2,7 +2,7 @@
 
 Vinimay will use a client-server architecture. This means it'll be made of two components:
 
-* A Node.js server interacting with the SQLite database and managing the data. Its role is to define data models within the application, to process data creation, edition and deletion coming from the client, and retrieving data as requested by the client.
+* A server interacting with the database and managing the data. Its role is to define data models within the application, to process data creation, edition and deletion coming from the client, and retrieving data as requested by the client.
 * A client, displaying in the user's web browser, passing to the server all data creation, edition and deletion resulting from the user's actions, and requesting necessary data from the server.
 
 An user action process in Vinimay will be made of the following steps:
@@ -14,7 +14,7 @@ An user action process in Vinimay will be made of the following steps:
 * The client receives the response from the server and edits the current display (with content or an informative status box)
 * The user gets a feedback on the action's processing
 
-Additionnaly, server-to-server interactions will occur on special occasions, for example on a relationship creation between two users.
+Additionally, server-to-server interactions will occur on special occasions, for example on a relationship creation between two users.
 
 Both client-server and server-server APIs are described in the pages linked below:
 
