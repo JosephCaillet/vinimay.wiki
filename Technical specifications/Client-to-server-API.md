@@ -68,7 +68,7 @@ If the post's creation was successful, the server will send the following respon
 ```http
 201 Created
 
-[{
+{
 	"creationTs": 1483484400,
 	"lastEditTs": 1483484400,
 	"author": "jdoe@example.com",
@@ -76,7 +76,7 @@ If the post's creation was successful, the server will send the following respon
 	"privacy": "public",
 	"comments": 0,
 	"reactions": 0
-}]
+}
 ```
 
 The object sent in this response describes the post created. The format is described below.
@@ -169,7 +169,7 @@ If the post's exists, the server will send the following response:
 ```http
 200 OK
 
-[{
+{
 	"creationTs": 1483484400,
 	"lastEditTs": 1483484400,
 	"author": "jdoe@example.com",
@@ -177,7 +177,7 @@ If the post's exists, the server will send the following response:
 	"privacy": "public",
 	"comments": 4,
 	"reactions": 20
-}]
+}
 ```
 
 ## Update
@@ -201,7 +201,7 @@ The response is similar to the post's creation:
 ```http
 200 OK
 
-[{
+{
 	"creationTs": 1483484400,
 	"lastEditTs": 1483485400,
 	"author": "jdoe@example.com",
@@ -209,7 +209,7 @@ The response is similar to the post's creation:
 	"privacy": "public",
 	"comments": 4,
 	"reactions": 20
-}]
+}
 ```
 
 ## Deletion
@@ -335,14 +335,14 @@ If the comment's creation was successful, the server will send the following res
 ```http
 201 Created
 
-[{
+{
 	"postAuthor": "fbar@example.com",
 	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483485400",
 	"author": "jdoe@example.com",
 	"content": "Hello world!"
-}]
+}
 ```
 
 The object sent in this response describes the comment created. The format is described below.
@@ -368,14 +368,14 @@ The response is similar to the comment's creation:
 ```http
 200 OK
 
-[{
+{
 	"postAuthor": "fbar@example.com",
 	"postTs": 1483484400,
 	"creationTs": 1483484400,
 	"lastEditTs": 1483485400,
 	"author": "jdoe@example.com",
 	"content": "Hello world!"
-}]
+}
 ```
 
 ## Deletion
@@ -425,11 +425,11 @@ If the reaction's creation was successful, the server will send the following re
 ```http
 201 Created
 
-[{
+{
 	"postAuthor": "fbar@example.com",
 	"postTs": 1483484400,
 	"author": "jdoe@example.com"
-}]
+}
 ```
 
 The object sent in this response describes the reaction created. The format is described above.
