@@ -108,7 +108,7 @@ POST vinimay-server1.com/server/friends
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob",
-	"signature": "e4a794cc52683550f30a44602d1965c8bc285bba06ae4f3f121f38ec645f7e8f"
+	"signature": "23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159"
 }
 ```
 
@@ -121,11 +121,13 @@ Authenticated requests much include two elements:
 * A token identifying the user who made the request
 * A signature to ensure the request's integrity
 
-To compute a signature, we format all of the parameters in one single-line string, replace all commas (",") with ampersand ("&"), replace all colons (":") with equals signs ("="), encode it as a URI component, and compute a SHA256 checksum of the result.
+To compute a signature, we format all of the parameters in one single-line string, replace all commas (",") with ampersand ("&"), replace all colons (":") with equals signs ("="), add the request URL (domain + path) and HTTP verb at the begining of the string (still using ampersands as separators), encode it as a URI component, and compute a SHA256 checksum of the result.
 
-Let's take our previous request as an example. Here's what its body looks like without a signature:
+Let's take our previous request as an example. Here's what it looks like without a signature:
 
-```json
+```http
+POST vinimay-server1.com/server/friends
+
 {
 	"step": 2,
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
@@ -136,14 +138,14 @@ Let's take our previous request as an example. Here's what its body looks like w
 
 Converted into a single-line string and process all of the replacements and the encoding, it results in this string:
 
-`step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
+`POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob`
 
 Now we'll compute the signature by using a HMAC hashing function using the SHA256 algorithm and passing it the signing token and the string we previously created. In Node.js, this will translate as:
 
 ```node
 var crypto = require("crypto");
 
-var str = "step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
+var str = "POST%26vinimay-server1.com%2Fserver%2Ffriends%26step%3D2%26tempToken%3Db5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e%26idToken%3D225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433%26description%3DHi%2C%20I\'m%20Bob";
 var sigToken = "6f1a9a8f8b04338112109b3c950cde7197cb1173652e12da98ee81941e509516";
 
 var signature = crypto.createHmac("sha256", sigToken).update("str").digest("hex");
@@ -152,16 +154,18 @@ var signature = crypto.createHmac("sha256", sigToken).update("str").digest("hex"
 
 With this example, our signature should look like something like this:
 
-`d69b7693056be9e378581327b6efa7a26416fcb866f91c94614046c9306cd630`
+`23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159`
 
 And include it into the body to sign the request:
 
-```json
+```http
+POST vinimay-server1.com/server/friends
+
 {
 	"step": 2,
 	"tempToken": "b5aebeb0e9007e0ac856c06ab71581943d5cb1fe2b8f43eda9c1a3454050f32e",
 	"idToken": "225dd21ced92fe1b965bfc69091e0439793dccaa995ee59ab7bad69728aa2433",
 	"description": "Hi, I'm Bob",
-	"signature": "e4a794cc52683550f30a44602d1965c8bc285bba06ae4f3f121f38ec645f7e8f"
+	"signature": "23b6b2d64c78e6f829f7479dc07d9d6c8ca379b71ff226aa8b10dc648bcd1159"
 }
 ```
