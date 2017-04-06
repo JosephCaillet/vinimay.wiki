@@ -18,6 +18,58 @@ If an un-authenticated request is sent, what happens depends on the request:
 * If the request is about retrieving data, only public content is sent
 * If the request is about creating, updating or deleting data, a `401 Unauthorized` HTTP error is sent and the request isn't processed further
 
+# Local user
+
+## Retrieval
+
+### Request
+
+An user can get the necessary data about itself using the following request
+
+```http
+GET /client/me
+```
+
+### Response
+
+The response will look like this
+
+```http
+200 OK
+
+{
+	"username": "John Doe",
+	"description": "Hello world"
+}
+```
+
+## Update
+
+### Request
+
+If an user wants to update any data about itself (only the description for now), it can do so using the following request:
+
+```http
+POST /client/me
+
+{
+	"description": "Hello world!!!"
+}
+```
+
+### Responses
+
+The response will look like this:
+
+```http
+200 OK
+
+{
+	"username": "John Doe",
+	"description": "Hello world!!!"
+}
+```
+
 # Posts
 
 In all responses shown below, a post will be depicted as such:
