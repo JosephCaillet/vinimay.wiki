@@ -562,7 +562,7 @@ If the reactions' retrieval was successful, the server will send a response look
 ### Request
 
 ```http
-GET /client/profile
+GET /client/friends
 ```
 
 ### Response
