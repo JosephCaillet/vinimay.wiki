@@ -1,9 +1,9 @@
 # Authentication
 
-A `POST` on `/client/auth` will result in processing authentication data sent by the client and decide whether or not its credentials are valid.
+A `POST` on `/v1/client/auth` will result in processing authentication data sent by the client and decide whether or not its credentials are valid.
 
 ```http
-POST /client/auth
+POST /v1/client/auth
 
 {
 	"username": "jdoe",
@@ -27,7 +27,7 @@ If an un-authenticated request is sent, what happens depends on the request:
 An user can get the necessary data about itself using the following request
 
 ```http
-GET /client/me
+GET /v1/client/me
 ```
 
 ### Response
@@ -50,7 +50,7 @@ The response will look like this
 If an user wants to update any data about itself (only the description for now), it can do so using the following request:
 
 ```http
-POST /client/me
+POST /v1/client/me
 
 {
 	"description": "Hello world!!!"
@@ -100,10 +100,10 @@ Finally, the two last fields indicate how much comments and reactions have been 
 
 ### Request
 
-A post is created with a `POST` request on `/client/posts` as such:
+A post is created with a `POST` request on `/v1/client/posts` as such:
 
 ```http
-POST /client/posts
+POST /v1/client/posts
 
 {
 	"content": "Hello world!",
@@ -139,10 +139,10 @@ The object sent in this response describes the post created. The format is descr
 
 #### Request
 
-Retrieving a range of posts can be done using a `GET` request on `/client/posts`, using request parameters to define the range:
+Retrieving a range of posts can be done using a `GET` request on `/v1/client/posts`, using request parameters to define the range:
 
 ```http
-GET /client/posts?start=20&nb=10
+GET /v1/client/posts?start=20&nb=10
 ```
 
 This request will retrieve 10 posts between the 20th and the 30th most recents posts (10 posts starting from the 20th most recent).
@@ -150,7 +150,7 @@ This request will retrieve 10 posts between the 20th and the 30th most recents p
 Additionally, retrieval of posts can be made using timestamps:
 
 ```http
-GET /client/posts?from=1483484400&to=1491213194
+GET /v1/client/posts?from=1483484400&to=1491213194
 ```
 
 The `to` parameter is optional. If omitted, all posts created after a given timestamp will be sent.
@@ -214,7 +214,7 @@ The `authenticated` field indicates whether the user is authenticated.
 One can retrieve a single post using its creation timestamp and its author's username :
 
 ```http
-GET /client/posts/[author]/[ts]
+GET /v1/client/posts/[author]/[ts]
 ```
 
 With `[ts]` being the post's timestamp and `[author]` being its author.
@@ -245,7 +245,7 @@ If the post's exists, the server will send the following response:
 An update on a post can be made using the post's timestamp ant its author's username, by specifying the fields to update and their new value:
 
 ```http
-PUT /client/posts/[author]/[ts]
+PUT /v1/v1/client/posts/[author]/[ts]
 
 {
 	"content": "Hello world!"
@@ -277,7 +277,7 @@ The response is similar to the post's creation:
 A post's deletion can be made using the post's timestamp and its author's username:
 
 ```http
-DELETE /client/posts/[author]/[ts]
+DELETE /v1/client/posts/[author]/[ts]
 ```
 
 ### Response
@@ -313,7 +313,7 @@ Other fields are the post's author (formatted as `username@instanceUrl`) and con
 Retrieving a range of comments can be done using the post's timestamp and its author's username, and request parameters to define the range:
 
 ```http
-GET /client/posts/[author]/[ts]/comments?start=20&nb=10
+GET /v1/client/posts/[author]/[ts]/comments?start=20&nb=10
 ```
 
 This request will retrieve 10 comments between the 20th and the 30th most recents comments (10 comments starting from the 20th most recent) on a given post.
@@ -321,7 +321,7 @@ This request will retrieve 10 comments between the 20th and the 30th most recent
 Additionnaly, retrieval of comments can be made using timestamps:
 
 ```http
-GET /client/posts/[author]/[ts]/comments?from=1483484400&to=1491213194
+GET /v1/client/posts/[author]/[ts]/comments?from=1483484400&to=1491213194
 ```
 
 The `to` parameter is optional. If omitted, all comments created after a given timestamp will be sent.
@@ -380,7 +380,7 @@ If the comments' retrieval was successful, the server will send a response looki
 A comment is created with a `POST` request as such:
 
 ```http
-POST /client/posts/[author]/[ts]/comments
+POST /v1/client/posts/[author]/[ts]/comments
 
 {
 	"content": "Hello world!"
@@ -415,7 +415,7 @@ The object sent in this response describes the comment created. The format is de
 An update on a comment can be made using the comment's timestamp, by specifying the new content:
 
 ```http
-PUT /client/posts/[author]/[postTs]/comments/[comment_ts]
+PUT /v1/client/posts/[author]/[postTs]/comments/[comment_ts]
 
 {
 	"content": "Hello world!"
@@ -446,7 +446,7 @@ The response is similar to the comment's creation:
 A comment's deletion can be made using the comment's timestamp:
 
 ```http
-DELETE /client/posts/[author]/[postTs]/comments/[comment_ts]
+DELETE /v1/client/posts/[author]/[postTs]/comments/[comment_ts]
 ```
 
 ### Response
@@ -474,7 +474,7 @@ The two first fields are the author and the timestamp of the post the reaction h
 A reaction is created with a `POST` request as such:
 
 ```http
-POST /client/posts/[author]/[ts]/reactions
+POST /v1/client/posts/[author]/[ts]/reactions
 ```
 
 Reaction creation depends on the post's privacy: friends only for a "public" or "friends"-shared post, and only the server's owner for a "private" post.
@@ -502,7 +502,7 @@ The object sent in this response describes the reaction created. The format is d
 A comment's deletion can be made using the reaction's timestamp:
 
 ```http
-DELETE /client/posts/[post_author]/[postTs]/reactions/[reaction_author]
+DELETE /v1/client/posts/[post_author]/[postTs]/reactions/[reaction_author]
 ```
 
 ### Response
@@ -516,7 +516,7 @@ The deletion is confirmed with a `204 No Content` response.
 Retrieving a range of reactions can be done using the post's timestamp and its author's username, and request parameters to define the range:
 
 ```http
-GET /client/posts/[author]/[ts]/comments?start=20&nb=10
+GET /v1/client/posts/[author]/[ts]/comments?start=20&nb=10
 ```
 
 This request will retrieve 10 reactions between the 20th and the 30th most recents reactions (10 comments starting from the 20th most recent) on a given post.
@@ -562,7 +562,7 @@ If the reactions' retrieval was successful, the server will send a response look
 ### Request
 
 ```http
-GET /client/friends
+GET /v1/client/friends
 ```
 
 ### Response
@@ -609,7 +609,7 @@ As this response contains sensitive information, it will become a `401 Unauthori
 To send a friend request, you need the url of your friend's server url:
 
 ```http
-POST /client/friends
+POST /v1/client/friends
 
 {
 	"to": "alice@alice.com",
@@ -628,12 +628,12 @@ The `requestType` field details the nature of the request. It can have two value
 202 Accepted
 ```
 
-## Acceptation / Refusal
+## Acceptation /v1/ Refusal
 
 ### Request
 
 ```http
-PUT /client/friends/[user]
+PUT /v1/client/friends/[user]
 
 {
 	"accepted": true
@@ -653,7 +653,7 @@ With `user` formatted as `username@instanceUrl`
 ### Request
 
 ```http
-DELETE /client/friends/[user]
+DELETE /v1/client/friends/[user]
 ```
 
 With `user` formatted as `username@instanceUrl`
@@ -671,4 +671,4 @@ Following someone means that no friend request process is used, but each time Vi
 ### Request
 
 ```http
-POST /client/follow
+POST /v1/client/follow
