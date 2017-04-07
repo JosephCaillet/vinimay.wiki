@@ -162,45 +162,50 @@ If the posts' retrieval was successful, the server will send a response looking 
 ```http
 200 OK
 
-[
-	{
-		"creationTs": 1483484700,
-		"lastEditTs": 1483484700,
-		"author": "jdoe@example.com",
-		"content": "Hello myself",
-		"privacy": "private",
-		"comments": 1,
-		"reactions": 0
-	},
-	{
-		"creationTs": 1483484600,
-		"lastEditTs": 1483484600,
-		"author": "jdoe@example.com",
-		"content": "Hello my friends",
-		"privacy": "friends",
-		"comments": 5,
-		"reactions": 17
-	},
-	{
-		"creationTs": 1483484500,
-		"lastEditTs": 1483484500,
-		"author": "jdoe@example.com",
-		"content": "This is a status",
-		"privacy": "public",
-		"comments": 2,
-		"reactions": 30
-	},
-	{
-		"creationTs": 1483484400,
-		"lastEditTs": 1483484400,
-		"author": "jdoe@example.com",
-		"content": "Hello world",
-		"privacy": "public",
-		"comments": 6,
-		"reactions": 10
-	}
-]
+{
+	"authenticated": true,
+	"posts": [
+		{
+			"creationTs": 1483484700,
+			"lastEditTs": 1483484700,
+			"author": "jdoe@example.com",
+			"content": "Hello myself",
+			"privacy": "private",
+			"comments": 1,
+			"reactions": 0
+		},
+		{
+			"creationTs": 1483484600,
+			"lastEditTs": 1483484600,
+			"author": "jdoe@example.com",
+			"content": "Hello my friends",
+			"privacy": "friends",
+			"comments": 5,
+			"reactions": 17
+		},
+		{
+			"creationTs": 1483484500,
+			"lastEditTs": 1483484500,
+			"author": "jdoe@example.com",
+			"content": "This is a status",
+			"privacy": "public",
+			"comments": 2,
+			"reactions": 30
+		},
+		{
+			"creationTs": 1483484400,
+			"lastEditTs": 1483484400,
+			"author": "jdoe@example.com",
+			"content": "Hello world",
+			"privacy": "public",
+			"comments": 6,
+			"reactions": 10
+		}
+	]
+}
 ```
+
+The `authenticated` field indicates whether the user is authenticated.
 
 ### Retrieve one post
 
@@ -222,6 +227,7 @@ If the post's exists, the server will send the following response:
 200 OK
 
 {
+	"authenticated": true,
 	"creationTs": 1483484400,
 	"lastEditTs": 1483484400,
 	"author": "jdoe@example.com",
@@ -327,40 +333,43 @@ If the comments' retrieval was successful, the server will send a response looki
 ```http
 200 OK
 
-[
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"creationTs": 1483484700,
-		"lastEditTs": 1483484700,
-		"author": "jdoe@example.com",
-		"content": "Another comment!"
-	},
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"creationTs": 1483484600,
-		"lastEditTs": 1483484600,
-		"author": "jdoe@example.com",
-		"content": "This is a second comment"
-	},
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"creationTs": 1483484500,
-		"lastEditTs": 1483484500,
-		"author": "jdoe@example.com",
-		"content": "This is a comment"
-	},
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"creationTs": "1483485400",
-		"lastEditTs": "1483485400",
-		"author": "jdoe@example.com",
-		"content": "Hello world"
-	}
-]
+{
+	"authenticated": true,
+	"comments": [
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"creationTs": 1483484700,
+			"lastEditTs": 1483484700,
+			"author": "jdoe@example.com",
+			"content": "Another comment!"
+		},
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"creationTs": 1483484600,
+			"lastEditTs": 1483484600,
+			"author": "jdoe@example.com",
+			"content": "This is a second comment"
+		},
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"creationTs": 1483484500,
+			"lastEditTs": 1483484500,
+			"author": "jdoe@example.com",
+			"content": "This is a comment"
+		},
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"creationTs": "1483485400",
+			"lastEditTs": "1483485400",
+			"author": "jdoe@example.com",
+			"content": "Hello world"
+		}
+	]
+}
 ```
 
 
@@ -519,28 +528,31 @@ If the reactions' retrieval was successful, the server will send a response look
 ```http
 200 OK
 
-[
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"author": "jdoe@example.com"
-	},
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"author": "babolivier@vinimay.example.fr"
-	},
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"author": "jcaillet@example.com"
-	}
-	{
-		"postAuthor": "fbar@example.com",
-		"postTs": 1483484400,
-		"author": "fbar@example.com"
-	}
-]
+{
+	"authenticated": true,
+	"reactions": [
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"author": "jdoe@example.com"
+		},
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"author": "babolivier@vinimay.example.fr"
+		},
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"author": "jcaillet@example.com"
+		}
+		{
+			"postAuthor": "fbar@example.com",
+			"postTs": 1483484400,
+			"author": "fbar@example.com"
+		}
+	]
+}
 ```
 
 # Friend requests
@@ -587,6 +599,8 @@ GET /client/profile
 	]
 }
 ```
+
+As this response contains sensitive information, it will become a `401 Unauthorized` (with no body) if the user isn't authenticated.
 
 ## Creation
 
