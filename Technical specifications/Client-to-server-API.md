@@ -612,9 +612,15 @@ To send a friend request, you need the url of your friend's server url:
 POST /client/friends
 
 {
-	"to": "alice@alice.com"
+	"to": "alice@alice.com",
+	"requestType": "friend"
 }
 ```
+
+The `requestType` field details the nature of the request. It can have two values:
+
+* `friend` will initiate a friend request process between this server and the server located at `alice.com`
+* `following` will only follow the user. Following someone means that no friend request process is used, but each time Vinimay will retrieve friend's post, il will also retrieve followeds' public posts.
 
 ### Response
 
@@ -657,3 +663,12 @@ With `user` formatted as `username@instanceUrl`
 ```http
 202 Accepted
 ```
+
+## Follow someone
+
+Following someone means that no friend request process is used, but each time Vinimay will retrieve friend's post, il will also retrieve followeds' public posts.
+
+### Request
+
+```http
+POST /client/follow
