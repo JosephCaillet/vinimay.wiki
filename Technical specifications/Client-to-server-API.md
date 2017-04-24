@@ -39,6 +39,7 @@ The response will look like this
 
 {
 	"username": "John Doe",
+	"url": "johndoe.com",
 	"description": "Hello world"
 }
 ```
@@ -66,6 +67,7 @@ The response will look like this:
 
 {
 	"username": "John Doe",
+	"url": "johndoe.com",
 	"description": "Hello world!!!"
 }
 ```
