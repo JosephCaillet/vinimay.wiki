@@ -245,7 +245,7 @@ If the post's exists, the server will send the following response:
 An update on a post can be made using the post's timestamp ant its author's username, by specifying the fields to update and their new value:
 
 ```http
-PUT /v1/v1/client/posts/[author]/[ts]
+PUT /v1/client/posts/[author]/[ts]
 
 {
 	"content": "Hello world!"
