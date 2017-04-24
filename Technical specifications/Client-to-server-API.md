@@ -663,12 +663,3 @@ With `user` formatted as `username@instanceUrl`
 ```http
 202 Accepted
 ```
-
-## Follow someone
-
-Following someone means that no friend request process is used, but each time Vinimay will retrieve friend's post, il will also retrieve followeds' public posts.
-
-### Request
-
-```http
-POST /v1/client/follow
