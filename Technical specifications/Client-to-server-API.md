@@ -583,7 +583,7 @@ GET /v1/client/friends
 			"description": "Can we do it? Yes, we can!"
 		}
 	],
-	"received": [
+	"incoming": [
 		{
 			"user": "Heenok@heenok.com",
 			"description": "I am the king, t'endend?"
@@ -596,7 +596,7 @@ GET /v1/client/friends
 		},
 		{
 			"user": "Doug@doug.com",
-			"status": "refused"
+			"status": "declined"
 		}
 	],
 	"following": [
