@@ -599,7 +599,7 @@ GET /v1/client/friends
 			"status": "refused"
 		}
 	],
-	"accepted": [
+	"following": [
 		{
 			"user": "Alice@alice.com",
 			"description": "Hi! My name is Alice."
