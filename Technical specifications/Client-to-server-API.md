@@ -598,6 +598,16 @@ GET /v1/client/friends
 			"user": "Doug@doug.com",
 			"status": "refused"
 		}
+	],
+	"accepted": [
+		{
+			"user": "Alice@alice.com",
+			"description": "Hi! My name is Alice."
+		},
+		{
+			"user": "Bob@bob.com",
+			"description": "Can we do it? Yes, we can!"
+		}
 	]
 }
 ```
