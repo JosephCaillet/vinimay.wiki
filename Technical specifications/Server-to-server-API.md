@@ -182,16 +182,10 @@ POST alice@alice-server.com/v1/server/friends
 For Bob to retrieve Alice's post, her server must send the following request:
 
 ```http
-GET alice@alice-server.com/v1/server/posts?start=20&nb=10&idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/v1/server/posts?from=1493825867099&nb=10&idToken=[identification_token]&signature=[signature]
 ```
 
-The `start` and `nb` parameters are used the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieve-several-posts).
-
-In the same way, Bob's server can retrieve from a given time frame:
-
-```http
-GET alice@alice-server.com/v1/server/posts?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
-```
+The `from` and `nb` parameters are used the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieve-several-posts).
 
 These requests will result in a response looking like this:
 
