@@ -144,18 +144,12 @@ The object sent in this response describes the post created. The format is descr
 Retrieving a range of posts can be done using a `GET` request on `/v1/client/posts`, using request parameters to define the range:
 
 ```http
-GET /v1/client/posts?start=20&nb=10
+GET /v1/client/posts?from=1483484400&nb=10
 ```
 
-This request will retrieve 10 posts between the 20th and the 30th most recents posts (10 posts starting from the 20th most recent).
-
-Additionally, retrieval of posts can be made using timestamps:
-
-```http
-GET /v1/client/posts?from=1483484400&to=1491213194
-```
-
-The `to` parameter is optional. If omitted, all posts created after a given timestamp will be sent.
+This request will retrieve 10 posts that has been created after the given timestamp.
+The `nb` parameter is optional. If omitted, all posts created after the given timestamp will be sent.
+The `from` parameter is optional. If omitted, all posts will be sent.
 
 #### Response
 
