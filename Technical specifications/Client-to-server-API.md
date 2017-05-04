@@ -441,8 +441,6 @@ In all responses shown below, a reaction will be depicted as such:
 
 ```json
 {
-	"postAuthor": "fbar@example.com",
-	"postTs": 1483484400,
 	"author": "jdoe@example.com"
 }
 ```
@@ -469,8 +467,6 @@ If the reaction's creation was successful, the server will send the following re
 201 Created
 
 {
-	"postAuthor": "fbar@example.com",
-	"postTs": 1483484400,
 	"author": "jdoe@example.com"
 }
 ```
@@ -513,26 +509,10 @@ If the reactions' retrieval was successful, the server will send a response look
 {
 	"authenticated": true,
 	"reactions": [
-		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
-			"author": "jdoe@example.com"
-		},
-		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
-			"author": "babolivier@vinimay.example.fr"
-		},
-		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
-			"author": "jcaillet@example.com"
-		}
-		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
-			"author": "fbar@example.com"
-		}
+		"jdoe@example.com",
+		"babolivier@vinimay.example.fr",
+		"author": "jcaillet@example.com",
+		"author": "fbar@example.com"
 	]
 }
 ```
@@ -620,7 +600,7 @@ The `requestType` field details the nature of the request. It can have two value
 202 Accepted
 ```
 
-## Acceptation /v1/ Refusal
+## Acceptation / Refusal
 
 ### Request
 
