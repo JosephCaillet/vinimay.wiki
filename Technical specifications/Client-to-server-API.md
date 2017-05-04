@@ -287,8 +287,6 @@ In all responses shown below, a comment will be depicted as such:
 
 ```http
 {
-	"postAuthor": "fbar@example.com",
-	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483485400",
 	"author": "jdoe@example.com",
@@ -333,32 +331,24 @@ If the comments' retrieval was successful, the server will send a response looki
 	"authenticated": true,
 	"comments": [
 		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
 			"creationTs": 1483484700,
 			"lastEditTs": 1483484700,
 			"author": "jdoe@example.com",
 			"content": "Another comment!"
 		},
 		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
 			"creationTs": 1483484600,
 			"lastEditTs": 1483484600,
 			"author": "jdoe@example.com",
 			"content": "This is a second comment"
 		},
 		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
 			"creationTs": 1483484500,
 			"lastEditTs": 1483484500,
 			"author": "jdoe@example.com",
 			"content": "This is a comment"
 		},
 		{
-			"postAuthor": "fbar@example.com",
-			"postTs": 1483484400,
 			"creationTs": "1483485400",
 			"lastEditTs": "1483485400",
 			"author": "jdoe@example.com",
@@ -393,8 +383,6 @@ If the comment's creation was successful, the server will send the following res
 201 Created
 
 {
-	"postAuthor": "fbar@example.com",
-	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483485400",
 	"author": "jdoe@example.com",
@@ -426,8 +414,6 @@ The response is similar to the comment's creation:
 200 OK
 
 {
-	"postAuthor": "fbar@example.com",
-	"postTs": 1483484400,
 	"creationTs": 1483484400,
 	"lastEditTs": 1483485400,
 	"author": "jdoe@example.com",
