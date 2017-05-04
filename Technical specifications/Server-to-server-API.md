@@ -263,8 +263,7 @@ If the post's privacy is `friends`, Alice's server will serve the comments only 
 If the token or the signature (or both) is omitted, or if it doesn't match with one of Alice's friends, Alice's server will respond with the comments only if the post's privacy is `public`. Else, it will respond with a `401 Unauthorized` HTTP response.
 
 ```http
-GET alice@alice-server.com/v1/server/posts/[ts]/comments?start=20&nb=10&idToken=[identification_token]&signature=[signature]
-GET alice@alice-server.com/v1/server/posts/[ts]/comments?from=1483484400&to=1491213194&idToken=[identification_token]&signature=[signature]
+GET alice@alice-server.com/v1/server/posts/[ts]/comments?from=1483484400&nb=10&idToken=[identification_token]&signature=[signature]
 ```
 
 These requests work the same way as in the [client to server API](https://github.com/JosephCaillet/vinimay/wiki/Client-to-server-API#retrieval-1).
@@ -276,28 +275,24 @@ If Bob's server can retrieve the comments it requested, the response will look l
 
 [
 	{
-		"postTs": 1483484400,
 		"creationTs": 1483484700,
 		"lastEditTs": 1483484700,
 		"author": "jdoe@example.com",
 		"content": "Another comment!"
 	},
 	{
-		"postTs": 1483484400,
 		"creationTs": 1483484600,
 		"lastEditTs": 1483484600,
 		"author": "jdoe@example.com",
 		"content": "This is a second comment"
 	},
 	{
-		"postTs": 1483484400,
 		"creationTs": 1483484500,
 		"lastEditTs": 1483484500,
 		"author": "jdoe@example.com",
 		"content": "This is a comment"
 	},
 	{
-		"postTs": 1483484400,
 		"creationTs": "1483485400",
 		"lastEditTs": "1483485400",
 		"author": "jdoe@example.com",
@@ -328,7 +323,6 @@ If Bob can send a comment on this post, his server will issue the following resp
 201 Created
 
 {
-	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483485400",
 	"author": "bob@bob-server.com",
@@ -356,7 +350,6 @@ This will result in the following response:
 200 OK
 
 {
-	"postTs": 1483484400,
 	"creationTs": "1483485400",
 	"lastEditTs": "1483486400",
 	"author": "bob@bob-server.com",
@@ -400,28 +393,11 @@ If Bob isn't authorised to retrieve these reactions, Alice's server will respond
 200 OK
 
 [
-	{
-		"postAuthor": "alice@alice-server.com",
-		"postTs": 1483484400,
-		"author": "charlie@vinimay-server3.com"
-	},
-	{
-		"postAuthor": "alice@alice-server.com",
-		"postTs": 1483484400,
-		"author": "babolivier@vinimay.example.fr"
-	},
-	{
-		"postAuthor": "alice@alice-server.com",
-		"postTs": 1483484400,
-		"author": "jcaillet@example.com"
-	}
-	{
-		"postAuthor": "alice@alice-server.com",
-		"postTs": 1483484400,
-		"author": "fbar@example.com"
-	}
+	"charlie@vinimay-server3.com",
+	"babolivier@vinimay.example.fr",
+	"jcaillet@example.com",
+	"fbar@example.com"
 ]
-
 ```
 
 ## Add a reaction
@@ -445,7 +421,6 @@ If Bob isn't authorised to add this reactions, Alice's server will respond with 
 200 OK
 
 {
-	"postTs": 1483484400,
 	"author": "charlie@vinimay-server3.com"
 }
 ```
