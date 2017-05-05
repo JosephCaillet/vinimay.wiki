@@ -1,3 +1,28 @@
+- [Friend requests](#friend-requests)
+  * [Sending the request](#sending-the-request)
+  * [Cancelling the request](#cancelling-the-request)
+  * [Refusing the request](#refusing-the-request)
+  * [Accepting the request](#accepting-the-request)
+    + [Step 1: Token processing](#step-1--token-processing)
+    + [Step 2: Confirming tokens have been processed](#step-2--confirming-tokens-have-been-processed)
+- [Signing request](#signing-request)
+- [Posts](#posts)
+  * [Retrieve several posts](#retrieve-several-posts)
+  * [Retrieve one post](#retrieve-one-post)
+  * [Privacy notice](#privacy-notice)
+- [Comments](#comments)
+  * [Retrieving comments on a post](#retrieving-comments-on-a-post)
+  * [Post a comment](#post-a-comment)
+  * [Update a comment](#update-a-comment)
+  * [Delete a comment](#delete-a-comment)
+- [Reactions](#reactions)
+  * [Retrieve reactions](#retrieve-reactions)
+  * [Add a reaction](#add-a-reaction)
+  * [Remove a reaction](#remove-a-reaction)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 In this document, we'll consider two users:
 
 * Alice, using a server hosted at `alice-server.com`
