@@ -89,7 +89,7 @@ As both servers are already communicating over a secure (HTTPS) channel, we don'
 Bob's server will compute two generators and prime numbers and send them both to Alice's server, along with its own intermediary values (called "mod" since they're both processed using modulos):
 
 ```http
-POST alice@alice-server.com/v1/server/friends
+PUT alice@alice-server.com/v1/server/friends
 
 {
 	"step": 1,
@@ -125,7 +125,7 @@ Alice will then use these two packages to compute her two intermediary values an
 Now both servers have the necessary data to compute both tokens. As the last verification, and so that Alice's server is informed that the friendship is going on, Bob's server will send it a final request, containing Bob's profile's description:
 
 ```http
-POST alice@alice-server.com/v1/server/friends
+PUT alice@alice-server.com/v1/server/friends
 
 {
 	"step": 2,
