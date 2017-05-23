@@ -15,10 +15,17 @@
 * Web browser: Firefox, Brave
 * Web framework: Angular (not Angularjs), ionic 2 
 
-# Development software
+# Development softwares
 
 * Data model conception: JMerise
 * Version control system: git
 * Source code hosting: Github
 * Editor: Atom, Visual studio code
 * Helpers and other tools: angular-cli
+* Scripting languages: Ruby, Bash
+
+# Testing
+* Continuous integration: Travis
+* API integration testing tool: Postman / newman
+
+#
