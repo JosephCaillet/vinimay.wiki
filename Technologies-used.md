@@ -2,14 +2,18 @@
 
 ## Server side
 
-* Node.js: web sever
-* [Passport](http://passportjs.org/): authentication
-* Relational database management system: sqlite
+* Web server: Node.js v7, using Hapi framework
+* Relational database management system: sqlite v3
+* ORM: sequelize
+* Data input validation: joi
+* Error management: boom
+* Web routes documentation visualisation and generation: swagger, hapi-swagger
+* Ready to use angular api client generator: swagger codegen
 
 ## Client side
 
 * Web browser: Firefox, Brave
-* Web framework: Angular
+* Web framework: Angular (not Angularjs), ionic 2 
 
 # Development software
 
