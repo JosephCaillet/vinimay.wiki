@@ -9,11 +9,13 @@
 * Error management: boom
 * Web routes documentation visualisation and generation: swagger, hapi-swagger
 * Ready to use angular api client generator: swagger codegen
+* Programming language: TypeScript
 
 ## Client side
 
 * Web browser: Firefox, Brave
-* Web framework: Angular (not Angularjs), ionic 2 
+* Web frameworks: Angular (not Angularjs), ionic 2
+* Programming language: TypeScript
 
 # Development softwares
 
@@ -27,5 +29,3 @@
 # Testing
 * Continuous integration: Travis
 * API integration testing tool: Postman / newman
-
-#
