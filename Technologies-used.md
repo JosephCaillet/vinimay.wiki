@@ -23,7 +23,7 @@
 * Version control system: git
 * Source code hosting: Github
 * Editor: Atom, Visual studio code
-* Helpers and other tools: angular-cli
+* Helpers and other tools: ionic-cli
 * Scripting languages: Ruby, Bash
 
 # Testing
